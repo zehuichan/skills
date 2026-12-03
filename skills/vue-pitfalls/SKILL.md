@@ -1,6 +1,6 @@
 ---
 name: vue-pitfalls
-description: 'Verified pitfalls in Vue 3 business pages, each checked against library source or reproduced: keep-alive name matching, table selection cleared when data is replaced, echo hook timing, close/cancel double-binding that depends on the wrapper's emits, close firing after a successful save, cleared controls emitting different empty values, date picker writing a Date; UI-library specifics (Element Plus verified; antdv-next and Vant mapped) in references. Use when debugging forms, modals, cached tabs, tables with selection, or when reviewing such code.'
+description: 'Verified pitfalls in Vue 3 business pages, each checked against library source or reproduced: keep-alive name matching, table selection cleared when data is replaced, echo hook timing, close/cancel double-binding that depends on the wrapper''s emits, close firing after a successful save, cleared controls emitting different empty values, date picker writing a Date; UI-library specifics (Element Plus verified; antdv-next and Vant mapped) in references. Use when debugging forms, modals, cached tabs, tables with selection, or when reviewing such code.'
 ---
 
 # Pitfalls
