@@ -2,14 +2,15 @@
 
 [English](README.md) | [简体中文](README.zh.md)
 
-Agent skills for Vue 3 business pages (PC back office, H5, mini-program), distilled from 10+ years of business-frontend work. They record only what was checked: pitfalls verified against library source or reproduced, conventions counted in a production codebase.
+Agent skills for Vue 3 business pages (PC back office, H5, mini-program) and for the agent workflow that builds them, distilled from 10+ years of business-frontend work. They record only what was checked: pitfalls verified against library source or reproduced, conventions counted in a production codebase, workflows measured in the projects that run them.
 
 ## Scope
 
-These skills carry two kinds of knowledge, and nothing else:
+These skills carry three kinds of knowledge, and nothing else:
 
 - **Library facts that are library-version-specific.** What `el-select` writes when cleared, when `KeepAlive` skips a page. Only recorded after reading the source or reproducing the failure.
 - **House conventions that repeat across projects.** One action entrypoint, fixed state names, where errors are reported. Only recorded after counting them in real code, so the rule states its own evidence.
+- **Agent workflows that repeat across projects.** How development is planned, cut into sessions, proved, and handed off. Only recorded after running in a real project, with the measurements that shaped it. The skill holds the mechanism; each project's values (paths, headings, ID formats, commands) live in that project's profile.
 
 Project facts stay out: proxy targets, menu sources, one business module's own logic. Those belong in that project's `AGENTS.md`, which is the only place that can stay true.
 
@@ -29,6 +30,7 @@ Or copy the `skills/<name>/` directories you want into a project's `.agents/skil
 |---|---|
 | `vue-pitfalls` | Verified traps, each with symptom, cause, fix, and the source it was checked in: keep-alive name matching, table selection cleared when data is replaced, echo-hook timing, close/cancel double-binding that depends on the wrapper's emits, close firing after a successful save, cleared controls emitting different empty values, a date picker writing a `Date` |
 | `vue-admin-conventions` | House conventions for admin pages, each with the count that made it a rule: one `handleActions` entrypoint, fixed list state names, the view trusting the response envelope, comments only for business rules, named template handlers, `null` form defaults, permission codes and dict lookups, delete and feedback wording, modal and drawer event bindings |
+| `segmented-delivery` | Feature development as planned, context-sized segments: a planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, proof tiered by risk, a three-section board with one handoff; project values come from the profile's "Segmented delivery" section |
 
 ## How it works
 

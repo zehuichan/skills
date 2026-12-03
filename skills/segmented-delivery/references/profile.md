@@ -1,0 +1,120 @@
+# The profile section
+
+The project's values live in `.agents/project-profile.md` under a level-2 heading `## Segmented delivery`, as one fenced `yaml` block. The section sits in the profile body, not its front matter, so it cannot collide with keys a harness owns there; scripts find the block by the heading.
+
+Fill a value only after confirming it in the repository: run the command, open the file, find the heading. Write `none` for a piece the project does not have yet, and say in the profile prose what replaces it.
+
+## Keys
+
+| Key | Value |
+|---|---|
+| `segmented-delivery` | Format version of this section; `1` |
+| `reference` | Where a reference implementation of `next` and `deliver` can be read; optional |
+| `documents.rules` | The page and section that own the project's session flow and board rules |
+| `documents.board` | The board file |
+| `documents.briefs` | The directory of task briefs; a brief's file name starts with the two-digit item number |
+| `documents.brief-format` | The page that defines the brief's sections and how to split segments |
+| `documents.acceptance` | The acceptance checklist: ID definitions, verification methods, and the test-title format |
+| `documents.id-table` | The section of the checklist whose table maps each item to the IDs it verifies |
+| `documents.records` | The directory of delivery records, one per item |
+| `documents.record-template` | The page and section holding the record template as a `markdown` fence |
+| `documents.review-checklist` | The one-page review checklist |
+| `documents.scratch` | An untracked directory for work orders, gate logs, and report copies |
+| `commands.next` | Starts a session; takes optional item and segment arguments |
+| `commands.deliver` | Closes a segment; takes item and segment |
+| `commands.acceptance` | Checks one item's acceptance evidence |
+| `commands.gate` | The full local gate that must pass before delivery |
+| `commands.e2e` | The end-to-end run whose report carries the screenshots; `none` when the project has no UI |
+| `segments.max-ids` | The most IDs one segment verifies |
+| `segments.uncounted-ids` | ID families that do not count toward `max-ids`, such as cross-cutting rules every segment checks |
+| `segments.high-risk` | The kinds of change that make a segment high-risk |
+| `models.planning`, `models.coding`, `models.review` | Which model runs each session; `review` names a family different from the coding model's |
+| `commit.segment-footer`, `commit.planning-footer` | The footer that ties a commit to its segment or planning session, with `<N>` and `<M>` placeholders; a header format when the project puts the segment in the title instead |
+| `terms.*` | The project's own words for the generic terms below: headings, labels, and status words exactly as they appear in its documents |
+
+### Terms
+
+| Key | The project's word for |
+|---|---|
+| `terms.now.section`, `terms.items.section`, `terms.handoff.section` | The board's three section headings |
+| `terms.now.doing`, `terms.now.waiting`, `terms.now.trunk` | The labels of the three "now" lines |
+| `terms.status.not-started`, `in-progress`, `awaiting-acceptance`, `sent-back`, `blocked`, `done`, `dropped` | The status words in the items table |
+| `terms.brief.depends`, `tasks`, `exclusions`, `reading`, `ids`, `segments`, `touches`, `preflight`, `delivery` | The brief's section headings, or line label for `depends` |
+| `terms.brief.planning-line` | The line the planning session adds to the segments section, with a `<date>` placeholder |
+| `terms.brief.segment-line` | A segment line in the segments section, with `<M>` |
+| `terms.brief.segment-subsection` | The level-3 heading that scopes tasks or reading to segments, with `<M>` |
+| `terms.brief.high-risk-marker` | The marker on a high-risk segment line, with `<kind>` |
+| `terms.brief.agent-decides`, `terms.brief.owner-question` | The prefixes of pre-start checks the agent settles and the owner must answer |
+| `terms.record.departures`, `terms.record.review` | The hand-written record items for departures from the brief and the review result |
+| `terms.record.manual-checks`, `terms.record.sent-back`, `terms.record.fixes-after-done` | The headings of the record's three tables |
+
+## Example
+
+A hypothetical project with English documents. A project with documents in another language writes its own headings as the values; the keys stay in English.
+
+```yaml
+segmented-delivery: 1
+reference: none
+documents:
+  rules: docs/plan.md "Development"
+  board: docs/board.md
+  briefs: docs/briefs/
+  brief-format: docs/briefs/README.md
+  acceptance: docs/acceptance.md
+  id-table: docs/acceptance.md "IDs by item"
+  records: docs/records/
+  record-template: docs/acceptance.md "Record template"
+  review-checklist: docs/review-checklist.md
+  scratch: .scratch/
+commands:
+  next: npm run next -- [--item <N> [--segment <M>]]
+  deliver: npm run deliver -- --item <N> --segment <M>
+  acceptance: npm run check:acceptance -- --item <N>
+  gate: npm run check
+  e2e: npm run e2e
+segments:
+  max-ids: 6
+  uncounted-ids: [R]
+  high-risk: [authentication, authorization, migrations, concurrency, deleting data]
+models:
+  planning: the strongest model the host offers
+  coding: a mid-tier model
+  review: a model from a different family than the coding model
+commit:
+  segment-footer: "Refs: item <N> segment <M>"
+  planning-footer: "Refs: item <N> planning"
+terms:
+  now: { section: Now, doing: "Doing:", waiting: "Waiting on you:", trunk: "Trunk:" }
+  items: { section: Items }
+  handoff: { section: Handoff }
+  status:
+    not-started: not started
+    in-progress: in progress
+    awaiting-acceptance: awaiting acceptance
+    sent-back: sent back
+    blocked: blocked
+    done: done
+    dropped: dropped
+  brief:
+    depends: "Depends on:"
+    tasks: Tasks
+    exclusions: Not in this item
+    reading: Read
+    ids: IDs
+    segments: Segments
+    touches: Touched directories
+    preflight: Before starting
+    delivery: Delivery
+    planning-line: "Planning session: <date>"
+    segment-line: "Segment <M>:"
+    segment-subsection: "### Segment <M>"
+    high-risk-marker: "(high risk: <kind>)"
+    agent-decides: "Agent decides:"
+    owner-question: "Ask the owner:"
+  record:
+    departures: Departures from the brief
+    review: Review
+    manual-checks: Manual checks
+    sent-back: Sent back
+    fixes-after-done: Fixes after done
+```
