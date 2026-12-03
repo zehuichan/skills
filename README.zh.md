@@ -22,7 +22,7 @@
 npx skills add zehuichan/skills
 ```
 
-也可以把需要的 `skills/<name>/` 目录拷进项目的 `.agents/skills/`（Cursor、Codex）或 `.cursor/skills/`。每个技能都能单独使用：它的适配表和 references 随目录一起走。
+也可以把需要的 `skills/<name>/` 目录拷进项目的 `.agents/skills/`（Cursor、Codex）或 `.cursor/skills/`。每个技能都能单独使用：它的适配表、剧本和 references 随目录一起走。在 Cursor 里这个仓也能当插件装（`.cursor-plugin/plugin.json`）。装了 `zehui-mode` 以后，每台机器跑一次 `/setup-zehui-mode`，选好每个角色用的模型。
 
 ## 技能
 
@@ -30,7 +30,8 @@ npx skills add zehuichan/skills
 |---|---|
 | `vue-pitfalls` | 已验证的陷阱，每条有现象、原因、修法和核实它的来源：keep-alive 的名字匹配、数据数组被替换时表格选中态被清空、回显钩子时机、取决于封装 emits 的 close/cancel 双绑、保存成功后 close 也会触发、被清空的控件回调不同的空值、日期选择器写入 `Date` |
 | `vue-admin-conventions` | 后台页面约定，每条附上使它成立的那个计数：唯一 `handleActions` 入口、固定列表状态名、view 信任响应信封、只写业务规则的注释、具名模板 handler、`null` 表单初值、权限码与字典取数、删除与反馈文案、弹窗与抽屉的事件绑定 |
-| `segmented-delivery` | 把功能开发切成规划好的、一个上下文装得下的段：每条一次规划会话，写代码的会话从生成的工单开工、经一道写交付证据的关卡收尾，证明按风险分两档，看板三节、交接只留一条；项目的值从 profile 的「Segmented delivery」一节读 |
+| `zehui-mode` | 把功能开发切成规划好的、一个上下文装得下的段的入口：不让步的规矩、要用的原则技能索引、每个角色的模型，以及剧本：规划会话、写代码的段、一段收尾、高风险复查、主干出错、采用。项目的值从 profile 的「Segmented delivery」一节读 |
+| `setup-zehui-mode` | 写一条用户规则，定下 `zehui-mode` 每个角色（规划、写代码、复查）用的模型 |
 
 ## 工作原理
 
@@ -38,6 +39,7 @@ npx skills add zehuichan/skills
 - **适配表把角色映射到库。** 技能末尾的 `## Adapters` 是一张小表：角色 × PC / Element Plus、PC / antdv-next、H5 / Vant。小程序暂未映射。
 - **references 存放库专属内容。** `vue-pitfalls/references/<library>.md` 记录该库已验证的内容。没有 reference 的库，先读源码再下断言。
 - **新增端或库**只需给适配表加一列、加一份 reference。
+- **流程是入口加剧本。** `zehui-mode` 放每次会话都要守的规矩，再把任务分给一个剧本，agent 把剧本的步骤抄进待办列表。原则不重写一遍：入口只点名叶子技能（项目里 vibe-harness 装的，或者这个仓里的）和什么时候用。子代理的开场第一行指向 `worker.md`，规矩也就传到了子代理那里。
 - **agent 读 `SKILL.md`。** `SKILL.zh.md` 是中文阅读版，章节与顺序和英文版一致。
 
 ## 贡献规则

@@ -14,6 +14,7 @@ What each development item has reached. Statuses, who changes them, and the star
 - Doing: item 9, delivered through segment 3; next is segment 4.
 - Waiting on you: item 8 lacks only one manual check; open questions in the plan.
 - Trunk: last seen passing at <commit>.
+- <Any other line the project keeps here; the scripts leave it alone.>
 
 ## Items
 
@@ -75,7 +76,7 @@ Depends on: item 5 (<what this item uses from it>). <Owner-blocked facts and the
 
 - Planning session: <date>
 - Segment 1: <goal, one to three lines>. Verifies <IDs>.
-- Segment 2 (high risk: migrations): <goal>. Verifies <IDs>.
+- Segment 2 (high risk: migrations): <goal>. Verifies <IDs>, R4 (the part this segment covers).
 
 ## Touched directories
 
@@ -150,12 +151,16 @@ High-risk segment: a counterexample test per guard, and a review by a model from
 
 <!-- end of the generated block -->
 
-- [ ] Brief: <link>. Departures from the brief: none / each one here, written only here (a change to this item's scope or split also edits the brief in the same commit).
+- [ ] Brief: `<briefs>/NN-<name>.md`. Departures from the brief: none / each one here, written only here (a change to this item's scope or split also edits the brief in the same commit).
 - [ ] Commit: code, tests, brief changes, this section, and the board in one commit with the segment footer.
 - [ ] Review: the checklist answered, and what changed; for a high-risk segment, the counterexample tests, the reviewing model, its findings and how each was handled ("not run" when the host cannot switch families, with the changes for the owner to look at).
 - [ ] Screenshots: which specs attached light and dark screenshots; the report is in the scratch directory for the owner; "no page changes" otherwise.
 - [ ] New technical trade-off recorded: none / link.
 - [ ] Manual checks for this segment: results in the table below.
+
+## For later items
+
+- <What a later item needs from this one: entry points, helper signatures, sample locations, each with the items that use it.>
 
 ## Manual checks
 
@@ -184,6 +189,7 @@ One page. Every question is answered "yes" before delivery and links the rule th
 
 - Does the change deliver the work order's goal and IDs, and nothing on its exclusions?
 - Did each ID's test, titled with the ID, fail before the implementation and pass after it?
+- Is each cross-cutting rule (`segments.uncounted-ids`) this change touches covered by a test of this segment, not only by an earlier one?
 - Is each departure from the brief written once, in the record?
 
 ## <Project> product rules

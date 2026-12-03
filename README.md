@@ -22,7 +22,7 @@ A rule that a formatter, a wrapper component, or a lint rule already enforces do
 npx skills add zehuichan/skills
 ```
 
-Or copy the `skills/<name>/` directories you want into a project's `.agents/skills/` (Cursor, Codex) or `.cursor/skills/`. Each skill stands alone: its adapter table and references travel with it.
+Or copy the `skills/<name>/` directories you want into a project's `.agents/skills/` (Cursor, Codex) or `.cursor/skills/`. Each skill stands alone: its adapter table, playbooks, and references travel with it. In Cursor the repository also installs as a plugin (`.cursor-plugin/plugin.json`). After installing `zehui-mode`, run `/setup-zehui-mode` once per machine to pick the model for each role.
 
 ## Skills
 
@@ -30,7 +30,8 @@ Or copy the `skills/<name>/` directories you want into a project's `.agents/skil
 |---|---|
 | `vue-pitfalls` | Verified traps, each with symptom, cause, fix, and the source it was checked in: keep-alive name matching, table selection cleared when data is replaced, echo-hook timing, close/cancel double-binding that depends on the wrapper's emits, close firing after a successful save, cleared controls emitting different empty values, a date picker writing a `Date` |
 | `vue-admin-conventions` | House conventions for admin pages, each with the count that made it a rule: one `handleActions` entrypoint, fixed list state names, the view trusting the response envelope, comments only for business rules, named template handlers, `null` form defaults, permission codes and dict lookups, delete and feedback wording, modal and drawer event bindings |
-| `segmented-delivery` | Feature development as planned, context-sized segments: a planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, proof tiered by risk, a three-section board with one handoff; project values come from the profile's "Segmented delivery" section |
+| `zehui-mode` | The entry point for building features as planned, context-sized segments. Non-negotiables, an index of the principle skills it applies, models per role, and playbooks: planning session, coding segment, closing a segment, high-risk review, broken trunk, adopting. Project values come from the profile's "Segmented delivery" section |
+| `setup-zehui-mode` | Writes the user rule that names the model for each `zehui-mode` role (planning, coding, review) |
 
 ## How it works
 
@@ -38,6 +39,7 @@ Or copy the `skills/<name>/` directories you want into a project's `.agents/skil
 - **Adapters map roles to libraries.** The `## Adapters` section of a skill is a small table: role by PC / Element Plus, PC / antdv-next, H5 / Vant. Mini-program is not mapped yet.
 - **References hold library specifics.** `vue-pitfalls/references/<library>.md` records what has been verified for that library. A library with no reference is read from source before any claim is made about it.
 - **Adding a platform or library** adds a column to the adapter table and one reference file.
+- **Workflows are a router plus playbooks.** `zehui-mode` holds the rules that apply to every session and routes each task to one playbook, whose steps the agent copies into its todo list. Principles are not restated: the router names the leaf skill (from vibe-harness in the project, or from this repository) and when it applies. A subagent's kickoff starts by pointing at `worker.md`, so the rules reach it too.
 - **Agents read `SKILL.md`.** `SKILL.zh.md` is the Chinese reading copy with the same sections, in the same order.
 
 ## Contributing
