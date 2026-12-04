@@ -25,6 +25,7 @@ The work order holds, in this order:
 - Each ID with its definition and verification method **copied verbatim** from the checklist. An ID the checklist lacks is printed as missing, not dropped.
 - The tasks: bullets outside any per-segment subsection, plus the bullets of subsections naming this segment.
 - The reading, scoped the same way. A route or table that already has a contract or schema resolves to that file. An undelivered section the bullet names by a form the script recognizes (section number, feature ID, route, table, quoted heading) is excerpted into the work-order file only; anything else stays a pointer for the reader. The printed order lists the excerpts by label and says how long they are.
+- Under the reading, one fixed line with the reading rule, citing its home in `documents.rules`: an excerpt is read in the work order, not in its source file; a pointer is read at the place it names; a file read a second time means the earlier reading was lost, so stop and check the work order instead of reading it a third time. The coding session reads the work order, not the rules page, so the rule reaches it only this way.
 - The exclusions, plus one line per later segment of the item.
 - The pre-start checks without a segment prefix, plus those prefixed with this segment.
 - For a high-risk segment, one line restating the extra proof it needs.
@@ -81,7 +82,7 @@ The command-line files only parse arguments, call these modules, and map typed d
 
 - Brief parsing: dependencies outside parentheses, ranges and lists of segment numbers in subsection headings, risk markers, one ID qualified differently in two segments, pre-start checks scoped by prefix.
 - Choosing: each rung of the start order, a planning step before the first segment and before the next segment of an item delivered in part without a planning line, the all-delivered step, only agent-owned items chosen.
-- Work order: verbatim ID text, a missing ID shown as missing, later segments under exclusions, the high-risk line, relative links rebased to the repository root.
+- Work order: verbatim ID text, a missing ID shown as missing, later segments under exclusions, the reading-rule line under the reading, the high-risk line, relative links rebased to the repository root.
 - Reading: a shipped route or table resolves to code, a recognized section is excerpted, anything else becomes a pointer.
 - Board advance: middle and last segment, idempotence, an existing note keeps its tail, a board with CRLF line endings, extra "now" lines kept.
 - Record: a new record from the template, a template that already carries the markers, a new section placed before the first table, a rerun replacing only the block, a begin marker without its end marker rejected, a pre-adoption section rejected.
