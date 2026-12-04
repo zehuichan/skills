@@ -1,6 +1,6 @@
 ---
 name: zehui-mode
-description: 'Entry point for building features as planned, context-sized segments: one planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, proof tiered by risk, a board that keeps one handoff. Routes each task to a playbook and to the principle skills. Project values come from the "Segmented delivery" section of the project profile; models per role come from the user rule setup-zehui-mode writes. Use when planning, starting, coding, reviewing, or closing a development item or segment, when writing or re-splitting a task brief, when updating the board or a delivery record, when starting a subagent for any of these, or when adopting the workflow in a repository.'
+description: 'Entry point for building features as planned, context-sized segments: one planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, every segment reviewed and its screenshots judged by another model family, a board that keeps one handoff. Routes each task to a playbook and to the principle skills. Project values come from the "Segmented delivery" section of the project profile; models per role come from the user rule setup-zehui-mode writes. Use when planning, starting, coding, reviewing, or closing a development item or segment, when writing or re-splitting a task brief, when updating the board or a delivery record, when starting a subagent for any of these, or when adopting the workflow in a repository.'
 ---
 
 # Zehui mode
@@ -12,7 +12,7 @@ Playbooks live at `playbooks/<name>.md` and references at `references/<name>.md`
 Every path, heading, status word, ID format, and command a playbook names is a value in the `## Segmented delivery` section of `.agents/project-profile.md`, named by key: `commands.next`, `terms.status.in-progress`, `documents.board`. [references/profile.md](references/profile.md) defines the keys.
 
 - No such section: the repository has not adopted the workflow. Run the **adopting** playbook, or work without it and say so.
-- `documents.rules` is the project's one home for its session flow. It may tighten or extend the playbooks; where they differ, follow the project and name the difference in the report.
+- The playbooks are the one home of the session flow. `documents.rules` holds only what the project adds to them or tightens; where they differ, follow the project and name the difference in the report.
 
 ## Non-negotiables
 
@@ -21,11 +21,12 @@ Every path, heading, status word, ID format, and command a playbook names is a v
 - **A segment fits one context:** at most `segments.max-ids` IDs not counting `segments.uncounted-ids`, about one backend module or one front-end feature block. When the conversation gets summarized, the segment was too big; the **coding-segment** playbook says how to stop.
 - **A coding session reads its work order and what the work order points to,** never the board's rules, the whole brief, or whole planning documents.
 - **Tests first.** Each ID gets a test titled with it that fails before the implementation and passes after it.
-- **Only `commands.deliver` writes the evidence block and advances the board, and only after every check passed.** Never copy counts or statuses by hand.
-- **The session that wrote a change never judges its own screenshots.** `acceptance.manual-check-judge` does.
+- **Every segment is reviewed by the `review` model,** given only the work order, the diff, and `documents.review-checklist`. A high-risk segment adds a counterexample test per guard.
+- **The session that wrote a change never judges its own screenshots.** `commands.judge` hides planted defects among them; a judge on the `review` model writes the verdict, and a verdict that misses a planted defect does not count.
+- **Only `commands.deliver` writes the evidence block and advances the board, and only after every check passed.** With `acceptance.owner` set to `agent` it also sets `done`. Never copy counts or statuses by hand.
 - **One commit per segment. Pushed commits are never rewritten.**
-- **The handoff holds pointers, not facts.** A fact a later segment needs goes into the brief's pre-start checks; a fact a later item needs goes into the record's `terms.record.for-later-items` section.
-- **Owner questions are asked once, in the planning session,** each with a recommended option and its cost. Reversible work proceeds without asking.
+- **The handoff holds pointers, not facts.** A fact a later segment or a later item needs goes into that brief's pre-start checks, prefixed with its segment, where its work order picks it up.
+- **Owner questions are asked once, in the planning session,** each with a recommended option and its cost, and each waits in `documents.open-questions` until its answer is written where it applies. Reversible work proceeds without asking.
 
 ## Principles
 
@@ -66,7 +67,7 @@ Three roles, one model each:
 |---|---|
 | `planning` | The strongest model the host offers |
 | `coding` | A mid-tier model |
-| `review` | A model from a different family than `coding` |
+| `review` | A model from a different family than `coding`; it reviews every segment and judges screenshots |
 
 `~/.cursor/rules/zehui-mode-models.mdc`, written by **setup-zehui-mode**, overrides a default line by line. A planning or coding session is a chat the owner starts on the right model; a session that finds itself on the wrong one says so in its first reply and continues. Every subagent gets the model of its role explicitly.
 
@@ -86,7 +87,7 @@ Match the task to a playbook, open it, and copy its steps into the todo list bef
 | `planning-session` | `commands.next` asks for planning, or a segment must be added or re-split |
 | `coding-segment` | `commands.next` prints a work order |
 | `closing-a-segment` | The segment's tests pass and its scope is done, or the session must stop early |
-| `high-risk-review` | A segment marked with `terms.brief.high-risk-marker` is ready to close |
+| `high-risk-review` | A segment marked with `terms.brief.high-risk-marker` is ready to close; it runs before **closing-a-segment** |
 | `broken-trunk` | The trunk line or the pipeline says the trunk fails |
 | `adopting` | The profile has no `## Segmented delivery` section, or the workflow changes shape in a repository |
 

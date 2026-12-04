@@ -129,7 +129,7 @@ Brief: <path> (<title>)
 
 - <Scoped pre-start checks.>
 
-High-risk segment: a counterexample test per guard, and a review by a model from another family.
+High-risk segment: a counterexample test per guard, and the reviewer answers the checklist's high-risk questions.
 
 ## Excerpts
 
@@ -147,20 +147,11 @@ High-risk segment: a counterexample test per guard, and a review by a model from
 
 <!-- deliver --item N --segment M writes this block; do not edit, a rerun rewrites it -->
 
-(Written by the deliver command: each ID's tests, the gate and end-to-end counts, the acceptance result.)
+(Written by the deliver command: each ID's tests, the gate and end-to-end counts, the acceptance result, the judging result.)
 
 <!-- end of the generated block -->
 
-- [ ] Brief: `<briefs>/NN-<name>.md`. Departures from the brief: none / each one here, written only here (a change to this item's scope or split also edits the brief in the same commit).
-- [ ] Commit: code, tests, brief changes, this section, and the board in one commit with the segment footer.
-- [ ] Review: the checklist answered, and what changed; for a high-risk segment, the counterexample tests, the reviewing model, its findings and how each was handled ("not run" when the host cannot switch families, with the changes for the owner to look at).
-- [ ] Screenshots: which specs attached light and dark screenshots; the report is in the scratch directory for the owner; "no page changes" otherwise.
-- [ ] New technical trade-off recorded: none / link.
-- [ ] Manual checks for this segment: results in the table below.
-
-## For later items
-
-- <What a later item needs from this one: entry points, helper signatures, sample locations, each with the items that use it.>
+- [ ] Departures from the brief: none / each one here, written only here (a change to this item's scope or split also edits the brief in the same commit).
 
 ## Manual checks
 

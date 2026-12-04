@@ -13,7 +13,7 @@
    - Use the project's `terms.brief.segment-line` exactly; the scripts parse it.
 5. **Scope by segment.** Move every task and reading bullet that serves one segment under a `terms.brief.segment-subsection` heading, and prefix every pre-start check that serves one segment with that segment. A bullet left unscoped lands in every segment's work order.
 6. Run `commands.next --item <N> --segment <first undelivered>` and read the work order it writes. More than about a page, or bullets that belong to other segments, means step 5 is not done.
-7. Collect every question only the owner can answer and ask them all now, one at a time, each with a recommended option and its cost. Write each answer into the documents it affects. An unanswered question that blocks the next segment marks the item `terms.status.blocked`, and `terms.now.waiting` names the question.
+7. Collect every question only the owner can answer and ask them all now, one at a time, each with a recommended option and its cost. Write each answer into the documents it affects. An unanswered question gets a row in `documents.open-questions`, deleted once its answer is written where it applies; one that blocks the next segment also marks the item `terms.status.blocked`, and `terms.now.waiting` names it.
 8. Write the planning line with today's date, replace the board's handoff with a planning entry whose next step is the first undelivered segment, and commit once with `commit.planning-title` or `commit.planning-footer`. Run the project's document checks and `commands.acceptance` for the item before committing.
 
 **Reply:** the segments with their IDs, the decisions settled, the questions asked and their answers, and the length of the first work order.

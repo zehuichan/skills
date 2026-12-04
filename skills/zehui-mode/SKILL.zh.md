@@ -9,7 +9,7 @@
 剧本里提到的路径、标题、状态词、编号格式、命令，都是 `.agents/project-profile.md` 里 `## Segmented delivery` 一节的值，用键指代：`commands.next`、`terms.status.in-progress`、`documents.board`。键的定义见 [references/profile.md](references/profile.md)。
 
 - 没有这一节：这个仓还没采用这套流程。跑 **adopting** 剧本，或者不用这套流程干活并说明。
-- `documents.rules` 是项目会话流程的唯一出处。它可以比剧本收得更紧、写得更多；两边不一样时照项目的来，并在报告里说出不一样的地方。
+- 剧本是会话流程的唯一出处。`documents.rules` 只写项目在剧本之上加的、收紧的；两边不一样时照项目的来，并在报告里说出不一样的地方。
 
 ## 不让步的规矩
 
@@ -18,11 +18,12 @@
 - **一段装得进一次会话：** 不算 `segments.uncounted-ids`，最多 `segments.max-ids` 个编号，大约一个后端模块或一块前端功能。对话被自动总结了，就是这一段切大了；怎么收手见 **coding-segment** 剧本。
 - **写代码的会话只读工单和工单指向的内容，** 不读看板的规矩、整份简报、整份规划文档。
 - **先写用例。** 每个编号一条用例，标题带上编号，实现之前先失败，实现之后通过。
-- **只有 `commands.deliver` 写证据块、推进看板，而且只在每项检查都过了之后。** 数字和状态一律不手抄。
-- **写改动的会话不评自己的截图。** 由 `acceptance.manual-check-judge` 评。
+- **每一段都由 `review` 模型复查，** 只给它工单、diff 和 `documents.review-checklist`。高风险段每道守卫再加一条反例用例。
+- **写改动的会话不评自己的截图。** `commands.judge` 在截图里混进埋了缺陷的副本；评判由 `review` 模型写，漏判一处埋的缺陷就不算数。
+- **只有 `commands.deliver` 写证据块、推进看板，而且只在每项检查都过了之后。** `acceptance.owner` 是 `agent` 时，「完成」也由它改。数字和状态一律不手抄。
 - **一段一个提交。推上去的提交不改写。**
-- **交接只放指针，不放事实。** 后面的段要知道的，写进简报的开工前核对；后面的条目要知道的，写进开发记录的 `terms.record.for-later-items` 一节。
-- **要问负责人的，在规划会话里一次问完，** 每个问题带一个推荐选项和它的代价。能撤回的事直接做，不问。
+- **交接只放指针，不放事实。** 后面的段或后面的条目要知道的，写进那一份简报的开工前核对，标上段号，它的工单会带上。
+- **要问负责人的，在规划会话里一次问完，** 每个问题带一个推荐选项和它的代价，在 `documents.open-questions` 里挂到答案写进受影响的地方为止。能撤回的事直接做，不问。
 
 ## 原则
 
@@ -63,7 +64,7 @@
 |---|---|
 | `planning` | 宿主能提供的最强模型 |
 | `coding` | 中档模型 |
-| `review` | 和 `coding` 不同家族的模型 |
+| `review` | 和 `coding` 不同家族的模型；每段的复查和截图评判都由它做 |
 
 **setup-zehui-mode** 写的 `~/.cursor/rules/zehui-mode-models.mdc` 逐行覆盖默认值。规划会话和写代码的会话是负责人用对的模型开的对话；会话发现自己用错了模型，在第一条回复里说出来，然后接着做。每个子代理都显式指定它那个角色的模型。
 
@@ -83,7 +84,7 @@
 | `planning-session` | `commands.next` 要求先规划，或者要加一段、重新切段 |
 | `coding-segment` | `commands.next` 打出了工单 |
 | `closing-a-segment` | 这一段的用例都过了、范围做完了，或者会话得提前收手 |
-| `high-risk-review` | 标了 `terms.brief.high-risk-marker` 的段准备收尾 |
+| `high-risk-review` | 标了 `terms.brief.high-risk-marker` 的段准备收尾；在 **closing-a-segment** 之前跑 |
 | `broken-trunk` | 主干那一行或流水线说主干挂了 |
 | `adopting` | profile 里没有 `## Segmented delivery` 一节，或者这套流程在某个仓里要改样子 |
 
