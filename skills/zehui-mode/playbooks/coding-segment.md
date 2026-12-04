@@ -4,6 +4,9 @@
 
 1. Run `commands.next`, or name the segment with its item and segment arguments. It prints the trunk state, writes and prints the work order, and shows the latest handoff. A trunk reported broken routes to the **broken-trunk** playbook; nothing else starts.
 2. Read the work order and what it points to, nothing more. Its links are relative to the repository root. Read the principle leaves the router lists for the kinds of code the order touches.
+   - A section the work order already excerpted is read from the work order. Do not open the whole document it came from.
+   - A passage the order names (a row, a panel, a snippet) is read by that name, not by reading the file again.
+   - A file you have read twice in this session means the earlier reading was lost. Stop and check the work order against what you need, instead of reading the file a third time.
 3. **Tests first.** For each ID write a test titled the way `documents.acceptance` says, run it, and see it fail for the reason the ID describes. Then implement until it passes. Run only the related tests while working; the full gate runs at closing.
 4. Do only what the work order lists. Triage anything outside it the moment you find it:
    - It belongs to a later segment of this item: add it to the brief's pre-start checks with that segment's prefix.
