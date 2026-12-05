@@ -19,7 +19,7 @@
 ## 安装
 
 ```sh
-npx skills add zehuichan/zstack
+npx skills add zehuichan/skills
 ```
 
 也可以把需要的 `skills/<name>/` 目录拷进项目的 `.agents/skills/`（Cursor、Codex）或 `.cursor/skills/`。每个技能都能单独使用：它的适配表、剧本和 references 随目录一起走。在 Cursor 里这个仓也能当插件装（`.cursor-plugin/plugin.json`）。装了 `zstack` 以后，每台机器跑一次 `/setup-zstack`，选好每个角色用的模型。

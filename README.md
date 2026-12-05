@@ -19,7 +19,7 @@ A rule that a formatter, a wrapper component, or a lint rule already enforces do
 ## Install
 
 ```sh
-npx skills add zehuichan/zstack
+npx skills add zehuichan/skills
 ```
 
 Or copy the `skills/<name>/` directories you want into a project's `.agents/skills/` (Cursor, Codex) or `.cursor/skills/`. Each skill stands alone: its adapter table, playbooks, and references travel with it. In Cursor the repository also installs as a plugin (`.cursor-plugin/plugin.json`). After installing `zstack`, run `/setup-zstack` once per machine to pick the model for each role.
