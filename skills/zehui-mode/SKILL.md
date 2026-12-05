@@ -1,17 +1,17 @@
 ---
 name: zehui-mode
-description: 'Entry point for building features as planned, context-sized segments: one planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, every segment reviewed and its screenshots judged by another model family, a board that keeps one handoff. Routes each task to a playbook and to the principle skills. Project values come from the "Segmented delivery" section of the project profile; models per role come from the user rule setup-zehui-mode writes. Use when planning, starting, coding, reviewing, or closing a development item or segment, when writing or re-splitting a task brief, when updating the board or a delivery record, when starting a subagent for any of these, or when adopting the workflow in a repository.'
+description: 'Entry point for building features as planned, context-sized segments: one planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, every segment reviewed and its screenshots judged by another model family, a board that keeps one handoff. Routes each task to a playbook and to the principle skills. Project values come from the "Segmented delivery" section of the project profile; models per role come from the user rule setup-zehui-mode writes. Use when planning, starting, coding, reviewing, or closing a development item or segment, when writing or re-splitting a task brief, when updating the board or a delivery record, when starting a subagent for any of these, when adopting the workflow in a repository, or when starting a project that has no planning documents yet.'
 ---
 
 # Zehui mode
 
-Playbooks live at `playbooks/<name>.md` and references at `references/<name>.md`, both next to this file. Put this file's absolute path in every subagent kickoff. [references/workflow.md](references/workflow.md) describes the pieces, the proof tiers, the board, and the measurements behind them.
+Playbooks live at `playbooks/<name>.md` and references at `references/<name>.md`, both next to this file. Put this file's absolute path in every subagent kickoff. [references/workflow.md](references/workflow.md) describes the pieces, the proof tiers, the board, and the measurements behind them; [references/documents.md](references/documents.md) defines the planning documents the work orders are built from.
 
 ## Read the profile first
 
 Every path, heading, status word, ID format, and command a playbook names is a value in the `## Segmented delivery` section of `.agents/project-profile.md`, named by key: `commands.next`, `terms.status.in-progress`, `documents.board`. [references/profile.md](references/profile.md) defines the keys.
 
-- No such section: the repository has not adopted the workflow. Run the **adopting** playbook, or work without it and say so.
+- No such section: the repository has not adopted the workflow. Run the **starting** playbook when it has no planning documents yet, the **adopting** playbook when it has, or work without the workflow and say so.
 - The playbooks are the one home of the session flow. `documents.rules` holds only what the project adds to them or tightens; where they differ, follow the project and name the difference in the report.
 
 ## Non-negotiables
@@ -89,7 +89,8 @@ Match the task to a playbook, open it, and copy its steps into the todo list bef
 | `closing-a-segment` | The segment's tests pass and its scope is done, or the session must stop early |
 | `high-risk-review` | A segment marked with `terms.brief.high-risk-marker` is ready to close; it runs before **closing-a-segment** |
 | `broken-trunk` | The trunk line or the pipeline says the trunk fails |
-| `adopting` | The profile has no `## Segmented delivery` section, or the workflow changes shape in a repository |
+| `starting` | The repository has no planning documents yet: no requirements, acceptance IDs, board, or briefs |
+| `adopting` | The profile has no `## Segmented delivery` section and the planning documents exist, or the workflow changes shape in a repository |
 
 ## Reply
 

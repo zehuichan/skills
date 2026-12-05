@@ -16,8 +16,9 @@ Models are not project values: which model runs each role depends on the user's 
 | `documents.board` | The board file |
 | `documents.briefs` | The directory of task briefs; a brief's file name starts with the two-digit item number |
 | `documents.brief-format` | The page that defines the brief's sections and how to split segments |
-| `documents.acceptance` | The acceptance checklist: ID definitions, verification methods, and the test-title format |
-| `documents.id-table` | The section of the checklist whose table maps each item to the IDs it verifies |
+| `documents.acceptance` | Where the ID families, each ID's home, and the test-title format are stated: an acceptance checklist that also defines the IDs, or the page that says where feature, technical, and product-rule IDs are defined |
+| `documents.id-table` | The section of the checklist whose table maps each item to the IDs it verifies; `none` when each brief's front matter is the one home of the IDs its segments verify |
+| `documents.layout` | The page and section defining the planning documents' tree, each kind's skeleton, and the citation form ([documents.md](documents.md)); optional |
 | `documents.records` | The directory of delivery records, one per item |
 | `documents.record-template` | The page and section holding the record template as a `markdown` fence |
 | `documents.review-checklist` | The one-page review checklist |
@@ -50,33 +51,34 @@ Models are not project values: which model runs each role depends on the user's 
 | `terms.now.doing`, `terms.now.waiting`, `terms.now.trunk` | The labels of the three "now" lines the scripts read; other lines the project keeps in "now" are left alone |
 | `terms.now.trunk-broken` | The word the trunk line starts with while the trunk is broken; `commands.next` then starts nothing else |
 | `terms.status.not-started`, `in-progress`, `awaiting-acceptance`, `sent-back`, `blocked`, `done`, `dropped` | The status words in the items table |
-| `terms.brief.depends`, `tasks`, `exclusions`, `reading`, `ids`, `segments`, `touches`, `preflight`, `delivery` | The brief's section headings, or line label for `depends` |
-| `terms.brief.planning-line` | The line the planning session adds to the segments section, with a `<date>` placeholder |
+| `terms.brief.depends`, `tasks`, `exclusions`, `reading`, `ids`, `segments`, `touches`, `preflight`, `delivery` | The brief's section headings; for `depends` and `ids`, the line label or the front-matter key. `reading` is `none` when `commands.next` builds the reading from the segment's IDs |
+| `terms.brief.planning-line` | The line the planning session adds to the segments section, or the front-matter key it sets, with a `<date>` placeholder |
 | `terms.brief.segment-line` | The start of a segment line in the segments section, with `<M>`, and `<N>` when the line names the item too |
 | `terms.brief.segment-subsection` | The level-3 heading that scopes tasks or reading to segments, with `<M>` |
-| `terms.brief.high-risk-marker` | The marker on a high-risk segment line, with `<kind>` |
+| `terms.brief.high-risk-marker` | The marker on a high-risk segment line, or the segment's front-matter key, with `<kind>` |
 | `terms.brief.agent-decides`, `terms.brief.owner-question` | The prefixes of pre-start checks the agent settles and the owner must answer |
 | `terms.record.departures` | The record's one hand-written item, the departures from the brief |
 | `terms.record.manual-checks`, `terms.record.sent-back`, `terms.record.fixes-after-done` | The headings of the record's three tables |
 
 ## Example
 
-A hypothetical project with English documents. A project with documents in another language writes its own headings as the values; the keys stay in English.
+A hypothetical project with English documents split by feature ([documents.md](documents.md)), whose briefs keep their IDs in front matter. A project with documents in another language writes its own headings as the values; the keys stay in English. A project that keeps an acceptance checklist with an ID table instead names that section under `documents.id-table` and its brief's section headings under `terms.brief.ids` and `terms.brief.reading`.
 
 ```yaml
 segmented-delivery: 1
 reference: none
 documents:
-  rules: docs/plan.md "Development"
+  rules: docs/records/README.md "Segmented delivery"
+  layout: docs/AGENTS.md "Planning documents"
   board: docs/board.md
   briefs: docs/briefs/
-  brief-format: docs/briefs/README.md
-  acceptance: docs/acceptance.md
-  id-table: docs/acceptance.md "IDs by item"
+  brief-format: docs/briefs/README.md "Brief format"
+  acceptance: docs/records/README.md "Test titles"
+  id-table: none
   records: docs/records/
-  record-template: docs/acceptance.md "Record template"
+  record-template: docs/records/README.md "Record template"
   review-checklist: docs/review-checklist.md
-  open-questions: docs/plan.md "Open questions"
+  open-questions: docs/intent/open-questions.md "Open questions"
   metrics: docs/records/metrics.jsonl
   scratch: .scratch/
 commands:
@@ -112,19 +114,19 @@ terms:
     done: done
     dropped: dropped
   brief:
-    depends: "Depends on:"
+    depends: "depends:"
     tasks: Tasks
     exclusions: Not in this item
-    reading: Read
-    ids: IDs
+    reading: none
+    ids: "ids:"
     segments: Segments
     touches: Touched directories
     preflight: Before starting
     delivery: Delivery
-    planning-line: "Planning session: <date>"
+    planning-line: "planned: <date>"
     segment-line: "Segment <M>:"
     segment-subsection: "### Segment <M>"
-    high-risk-marker: "(high risk: <kind>)"
+    high-risk-marker: "risk: <kind>"
     agent-decides: "Agent decides:"
     owner-question: "Ask the owner:"
   record:

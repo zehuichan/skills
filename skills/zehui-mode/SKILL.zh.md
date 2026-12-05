@@ -2,13 +2,13 @@
 
 > 中文阅读版，与 [SKILL.md](SKILL.md) 章节一一对应。agent 读取 `SKILL.md`；两者不一致时以 `SKILL.md` 为准。剧本、references 和 `worker.md` 仅有英文版。
 
-剧本在 `playbooks/<name>.md`，references 在 `references/<name>.md`，都和这个文件放在一起。每个子代理的开场都带上这个文件的绝对路径。[references/workflow.md](references/workflow.md) 讲各个部件、证明分档、看板，以及这套做法背后的测量。
+剧本在 `playbooks/<name>.md`，references 在 `references/<name>.md`，都和这个文件放在一起。每个子代理的开场都带上这个文件的绝对路径。[references/workflow.md](references/workflow.md) 讲各个部件、证明分档、看板，以及这套做法背后的测量；[references/documents.md](references/documents.md) 定义工单从中拼出来的规划文档。
 
 ## 先读 profile
 
 剧本里提到的路径、标题、状态词、编号格式、命令，都是 `.agents/project-profile.md` 里 `## Segmented delivery` 一节的值，用键指代：`commands.next`、`terms.status.in-progress`、`documents.board`。键的定义见 [references/profile.md](references/profile.md)。
 
-- 没有这一节：这个仓还没采用这套流程。跑 **adopting** 剧本，或者不用这套流程干活并说明。
+- 没有这一节：这个仓还没采用这套流程。还没有规划文档的跑 **starting** 剧本，已经有的跑 **adopting** 剧本；或者不用这套流程干活并说明。
 - 剧本是会话流程的唯一出处。`documents.rules` 只写项目在剧本之上加的、收紧的；两边不一样时照项目的来，并在报告里说出不一样的地方。
 
 ## 不让步的规矩
@@ -86,7 +86,8 @@
 | `closing-a-segment` | 这一段的用例都过了、范围做完了，或者会话得提前收手 |
 | `high-risk-review` | 标了 `terms.brief.high-risk-marker` 的段准备收尾；在 **closing-a-segment** 之前跑 |
 | `broken-trunk` | 主干那一行或流水线说主干挂了 |
-| `adopting` | profile 里没有 `## Segmented delivery` 一节，或者这套流程在某个仓里要改样子 |
+| `starting` | 仓里还没有规划文档：没有需求、验收编号、看板、简报 |
+| `adopting` | profile 里没有 `## Segmented delivery` 一节而规划文档已经有了，或者这套流程在某个仓里要改样子 |
 
 ## 回复
 

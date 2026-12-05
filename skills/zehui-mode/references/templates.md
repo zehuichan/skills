@@ -37,18 +37,26 @@ Each session replaces the entry below with its own, five lines.
 
 ## Task brief
 
-```markdown
-# Item N: <name>
+The front matter is the one home of which IDs each segment verifies; `commands.next` builds the reading from those IDs ([documents.md](documents.md)), so the brief lists no reading.
 
-Depends on: item 5 (<what this item uses from it>). <Owner-blocked facts and their workarounds.>
+```markdown
+---
+depends: [5]
+planned: <date>
+segments:
+  1: {ids: "F4-01 to F4-06"}
+  2: {ids: "F4-07, G4 (the part this segment covers)", risk: migrations}
+---
+
+# Item N: <name>
 
 ## Tasks
 
-- <A bullet that applies to every segment.>
+- <A bullet that applies to every segment. Owner-blocked facts and their workarounds; cross-cutting rules to watch; who runs the manual checks.>
 
 ### Segment 1
 
-- <One verifiable result, with its source in brackets.>
+- <One verifiable result, with its source as a path plus heading.>
 
 ### Segments 2 and 3
 
@@ -58,25 +66,10 @@ Depends on: item 5 (<what this item uses from it>). <Owner-blocked facts and the
 
 - <A tempting neighbour and the item it belongs to.>
 
-## Read
-
-- <Bullets shared by every segment; each names a section exactly.>
-- Do not read: <whole documents>.
-
-### Segment 1
-
-- <...>
-
-## IDs
-
-- <Copy of the item's row in the ID table.>
-- <Cross-cutting rules to watch; who runs the manual checks.>
-
 ## Segments
 
-- Planning session: <date>
-- Segment 1: <goal, one to three lines>. Verifies <IDs>.
-- Segment 2 (high risk: migrations): <goal>. Verifies <IDs>, R4 (the part this segment covers).
+- Segment 1: <goal, one to three lines>.
+- Segment 2: <goal>.
 
 ## Touched directories
 
@@ -93,6 +86,8 @@ Depends on: item 5 (<what this item uses from it>). <Owner-blocked facts and the
 
 <Only what this item adds to the record template.>
 ```
+
+A project that keeps an ID table and hand-written reading instead puts the dependency line (`Depends on: item 5 (<what this item uses from it>).`) under the title, adds `## Read` after the exclusions (bullets that name a section exactly, scoped by the same segment subsections, and a "Do not read" line) and `## IDs` (a copy of the item's row in the ID table), and writes the planning line and each segment's IDs and risk marker in the segments section.
 
 ## Work order
 
@@ -116,9 +111,11 @@ Brief: <path> (<title>)
 ## Read
 
 - Code: `<path>` (<route or table>)
-- Excerpted below: <label>
+- Excerpted below: <label> (<length>)
+- Prototype: `<anchor>`: <what to look at there>
 - Read yourself: <pointer the script could not resolve>
-- Do not read: <...>
+
+<The reading rule line, citing coding-segment step 2.>
 
 ## Not in this item
 
@@ -135,7 +132,7 @@ High-risk segment: a counterexample test per guard, and the reviewer answers the
 
 ### <label> (<file>)
 
-<Verbatim section text.>
+<Verbatim section text, its headings demoted so the shallowest is level 4.>
 ```
 
 ## Delivery record

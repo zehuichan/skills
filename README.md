@@ -30,7 +30,7 @@ Or copy the `skills/<name>/` directories you want into a project's `.agents/skil
 |---|---|
 | `vue-pitfalls` | Verified traps, each with symptom, cause, fix, and the source it was checked in: keep-alive name matching, table selection cleared when data is replaced, echo-hook timing, close/cancel double-binding that depends on the wrapper's emits, close firing after a successful save, cleared controls emitting different empty values, a date picker writing a `Date` |
 | `vue-admin-conventions` | House conventions for admin pages, each with the count that made it a rule: one `handleActions` entrypoint, fixed list state names, the view trusting the response envelope, comments only for business rules, named template handlers, `null` form defaults, permission codes and dict lookups, delete and feedback wording, modal and drawer event bindings |
-| `zehui-mode` | The entry point for building features as planned, context-sized segments. Non-negotiables, an index of the principle skills it applies, models per role, and playbooks: planning session, coding segment, closing a segment, high-risk review, broken trunk, adopting. Project values come from the profile's "Segmented delivery" section |
+| `zehui-mode` | The entry point for building features as planned, context-sized segments. Non-negotiables, an index of the principle skills it applies, models per role, and playbooks: starting a project with no planning documents, planning session, coding segment, closing a segment, high-risk review, broken trunk, adopting. Project values come from the profile's "Segmented delivery" section |
 | `setup-zehui-mode` | Writes the user rule that names the model for each `zehui-mode` role (planning, coding, review) |
 
 ## How it works

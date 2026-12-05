@@ -22,9 +22,9 @@ The work order holds, in this order:
 - The title with item, segment, and the high-risk kind when marked.
 - The brief's path and title.
 - The goal: the segment line from the segments section.
-- Each ID with its definition and verification method **copied verbatim** from the checklist. An ID the checklist lacks is printed as missing, not dropped.
+- Each ID with its definition and verification method **copied verbatim** from its home (`documents.acceptance` says where each family is defined). An ID without a home is printed as missing, not dropped.
 - The tasks: bullets outside any per-segment subsection, plus the bullets of subsections naming this segment.
-- The reading, scoped the same way. A route or table that already has a contract or schema resolves to that file. An undelivered section the bullet names by a form the script recognizes (section number, feature ID, route, table, quoted heading) is excerpted into the work-order file only; anything else stays a pointer for the reader. The printed order lists the excerpts by label and says how long they are.
+- The reading. When `terms.brief.reading` is `none`, it is built from the segment's IDs ([documents.md](documents.md)): for each feature, its requirement and its design page; the architecture pages the design page's front matter names; the design-system sections and prototype anchors the requirement's front matter names, the anchors as pointers with what to look at; for each technical ID, the pages the technical acceptance page maps it to. Otherwise it is the brief's reading section, scoped like the tasks, with each bullet resolved by a form the script recognizes (feature ID, route, table, quoted heading). Either way, a route or table that already has a contract or schema resolves to that file; an undelivered section is excerpted into the work-order file only, its headings demoted so the shallowest is level 4 under the excerpt's label; anything else stays a pointer for the reader. The printed order lists the excerpts by label and says how long they are.
 - Under the reading, one fixed line with the reading rule, citing its home, step 2 of the **coding-segment** playbook: an excerpt is read in the work order, not in its source file; a pointer is read at the place it names; a file read a second time means the earlier reading was lost, so stop and check the work order instead of reading it a third time. The coding session reads the work order, not the rules page, so the rule reaches it only this way.
 - The exclusions, plus one line per later segment of the item.
 - The pre-start checks without a segment prefix, plus those prefixed with this segment.
@@ -42,7 +42,7 @@ Input: item and segment; or item and the accept flag.
 
 Steps for a segment, in order, stopping at the first failure:
 
-1. Resolve the segment's IDs from the brief and the ID table. A segment the brief does not list is a bad argument.
+1. Resolve the segment's IDs from the brief: its front matter, or its segment line and `documents.id-table`. A segment the brief does not list is a bad argument.
 2. **Every ID has a test** whose title starts with it. Print the IDs that lack one.
 3. **The screenshots were judged on the code as it is now, and the judging passed**: score the verdict as `judge` does and compare the answer's hash with the working tree. A segment whose tests take no screenshots passes this step with nothing to judge.
 4. **The acceptance check passes for the item with this segment counted as delivered and the board advanced**: build the record section and the board in memory and run the same checks `commands.acceptance` runs. A section delivered before adoption, holding a hand-written evidence line and no markers, is refused here: a second block would give the segment two ID lines.
@@ -69,7 +69,7 @@ Exit codes: 0 when the block or the board is written, 1 when an ID lacks a test,
 
 Input: item, and optionally a segment; without one, the whole item. A score flag scores the verdict instead.
 
-Without the flag it runs the end-to-end tests whose titles name the scope's IDs, with the screenshot helper told to also write each twin from the design source at the same viewport and theme, and a copy with a planted defect. It then writes the blind set into `<documents.scratch>/<blind sets>/<N>-<M>/`: the shuffled pairs under neutral names, the instructions (each pair's ID definitions and ignore notes, the verdict's format, the blocker and minor scale), and the answer with the planted pairs and the hash of every path whose change could change a screenshot (the apps and packages, the end-to-end specs, the design source and design system, the acceptance checklist). The answer is never shown to the judge.
+Without the flag it runs the end-to-end tests whose titles name the scope's IDs, with the screenshot helper told to also write each twin from the design source at the same viewport and theme, and a copy with a planted defect. It then writes the blind set into `<documents.scratch>/<blind sets>/<N>-<M>/`: the shuffled pairs under neutral names, the instructions (each pair's ID definitions and ignore notes, the verdict's format, the blocker and minor scale), and the answer with the planted pairs and the hash of every path whose change could change a screenshot (the apps and packages, the end-to-end specs, the design source and design system, the pages that define the IDs). The answer is never shown to the judge.
 
 With the score flag it reads the judge's verdict beside the answer and scores it as [workflow.md](workflow.md#screenshots-are-judged-not-looked-at) describes, printing blockers, planted defects missed, and minor findings.
 
@@ -86,9 +86,9 @@ It counts the session's owner messages, questions asked, assistant turns, reads 
 | Module | Responsibility |
 |---|---|
 | Board | Read the "now" lines and the latest handoff across any number of item tables; compute the board after an advance, refusing table cells it cannot rewrite safely; keep the file's line endings |
-| Brief | Read the dependencies (first sentence of the dependency line, outside parentheses), the planning line, segment lines with their risk marker, and the scoped bullets of tasks, reading, exclusions, and pre-start checks |
+| Brief | Read the dependencies, the planning date, and each segment's IDs and risk from the front matter (or from the dependency line, outside parentheses, the planning line, and the segment lines), and the scoped bullets of tasks, exclusions, pre-start checks, and any reading section |
 | Choose | Pick the next step by the start order from item states (owner, status, segments, delivered segments, dependencies, planned) |
-| Reading | Resolve each reading bullet to a code file, an excerpt, a manual pointer, or a "do not read" line |
+| Reading | Build the reading from the IDs' homes, or resolve each reading bullet, into code files, excerpts, prototype pointers, and manual pointers |
 | Work order | Render the order from the brief parts, the ID definitions, and the resolved reading; return the excerpts separately |
 | Status | Read the worktree, the remote, and the pipeline |
 | Evidence | Match each ID's test requirement against the collected test titles; render the block |
@@ -103,10 +103,10 @@ The command-line files only parse arguments, call these modules, and map typed d
 
 ## Tests that pin the scripts
 
-- Brief parsing: dependencies outside parentheses, ranges and lists of segment numbers in subsection headings, risk markers, one ID qualified differently in two segments, pre-start checks scoped by prefix.
+- Brief parsing: front matter with dependencies, planning date, and per-segment IDs and risk (or dependencies outside parentheses and risk markers on segment lines), ranges and lists of segment numbers in subsection headings, one ID qualified differently in two segments, pre-start checks scoped by prefix.
 - Choosing: each rung of the start order, a planning step before the first segment and before the next segment of an item delivered in part without a planning line, the all-delivered step, only agent-owned items chosen.
 - Work order: verbatim ID text, a missing ID shown as missing, later segments under exclusions, the reading-rule line under the reading, the high-risk line, relative links rebased to the repository root.
-- Reading: a shipped route or table resolves to code, a recognized section is excerpted, anything else becomes a pointer.
+- Reading: a feature ID brings its requirement, its design page, the architecture pages the design names, and the design-system sections and prototype anchors the requirement names; a technical ID brings its mapped pages; a shipped route or table resolves to code; excerpt headings are nested under the label, code fences left alone; anything unresolved becomes a pointer.
 - Board advance: middle and last segment, `done` and `awaiting-acceptance` after the last by the manual results, accepting, idempotence, an existing note keeps its tail, a board with CRLF line endings, extra "now" lines kept.
 - Judging: a verdict that skips a pair, passes a planted pair, or fails a pair without a blocker does not count; a blocker on a real screenshot fails; a verdict on an older hash is refused.
 - Metrics: counts read from a real transcript sample, a repeat read counted once per extra read, a second measurement of a session replacing the first.
