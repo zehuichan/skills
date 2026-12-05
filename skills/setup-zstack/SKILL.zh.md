@@ -1,13 +1,13 @@
-# 设置 zehui-mode
+# 设置 zstack
 
 > 中文阅读版，与 [SKILL.md](SKILL.md) 章节一一对应。agent 读取 `SKILL.md`；两者不一致时以 `SKILL.md` 为准。
 
-写 `~/.cursor/rules/zehui-mode-models.mdc`：一条始终生效的用户规则，写明 zehui-mode 每个角色用哪个模型。模型取决于各人的宿主和套餐，所以不写进项目的 profile。
+写 `~/.cursor/rules/zstack-models.mdc`：一条始终生效的用户规则，写明 zstack 每个角色用哪个模型。模型取决于各人的宿主和套餐，所以不写进项目的 profile。
 
 ## 步骤
 
 1. **探测模型。** 列出这个会话能传给子代理的模型名，这是最靠得住的来源。一个都探测不到，就请用户贴出能用的模型名。没确认过的模型名不写。`inherit-parent` 总是有效：这个角色用对话本身的模型。
-2. **读现有选择。** 规则已经存在，就把里面每个角色那一行当作现有选择；不存在，从 [zehui-mode](../zehui-mode/SKILL.zh.md#模型) 的默认值起步。
+2. **读现有选择。** 规则已经存在，就把里面每个角色那一行当作现有选择；不存在，从 [zstack](../zstack/SKILL.zh.md#模型) 的默认值起步。
 3. **给出建议。**
    - `planning`：探测到的最强模型，推理档位开到最高。
    - `coding`：探测到的中档模型，推理档位开高。
@@ -18,10 +18,10 @@
 
    ```
    ---
-   description: zehui-mode per-role models (overrides the skill defaults)
+   description: zstack per-role models (overrides the skill defaults)
    alwaysApply: true
    ---
-   # zehui-mode models. One line per role; delete a line to fall back to the skill default.
+   # zstack models. One line per role; delete a line to fall back to the skill default.
    # planning and coding: the model to start that session's chat on. review: passed to the reviewing subagent.
    planning: <slug>
    coding: <slug>

@@ -4,7 +4,7 @@ The project's values live in `.agents/project-profile.md` under a level-2 headin
 
 Fill a value only after confirming it in the repository: run the command, open the file, find the heading. The project's check keeps them confirmed (**adopting**, step 3). Write `none` for a piece the project does not have yet, and say in the profile prose what replaces it.
 
-Models are not project values: which model runs each role depends on the user's host and plan, so they live in the user rule **setup-zehui-mode** writes.
+Models are not project values: which model runs each role depends on the user's host and plan, so they live in the user rule **setup-zstack** writes.
 
 ## Keys
 

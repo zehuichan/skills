@@ -1,9 +1,9 @@
 ---
-name: zehui-mode
-description: 'Entry point for building features as planned, context-sized segments: one planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, every segment reviewed and its screenshots judged by another model family, a board that keeps one handoff. Routes each task to a playbook and to the principle skills. Project values come from the "Segmented delivery" section of the project profile; models per role come from the user rule setup-zehui-mode writes. Use when planning, starting, coding, reviewing, or closing a development item or segment, when writing or re-splitting a task brief, when updating the board or a delivery record, when starting a subagent for any of these, when adopting the workflow in a repository, or when starting a project that has no planning documents yet.'
+name: zstack
+description: 'Entry point for building features as planned, context-sized segments: one planning session per item, coding sessions that start from a generated work order and close through a gate that writes the delivery evidence, every segment reviewed and its screenshots judged by another model family, a board that keeps one handoff. Routes each task to a playbook and to the principle skills. Project values come from the "Segmented delivery" section of the project profile; models per role come from the user rule setup-zstack writes. Use when planning, starting, coding, reviewing, or closing a development item or segment, when writing or re-splitting a task brief, when updating the board or a delivery record, when starting a subagent for any of these, when adopting the workflow in a repository, or when starting a project that has no planning documents yet.'
 ---
 
-# Zehui mode
+# zstack
 
 Playbooks live at `playbooks/<name>.md` and references at `references/<name>.md`, both next to this file. Put this file's absolute path in every subagent kickoff. [references/workflow.md](references/workflow.md) describes the pieces, the proof tiers, the board, and the measurements behind them; [references/documents.md](references/documents.md) defines the planning documents the work orders are built from.
 
@@ -69,7 +69,7 @@ Three roles, one model each:
 | `coding` | A mid-tier model |
 | `review` | A model from a different family than `coding`; it reviews every segment and judges screenshots |
 
-`~/.cursor/rules/zehui-mode-models.mdc`, written by **setup-zehui-mode**, overrides a default line by line. A planning or coding session is a chat the owner starts on the right model; a session that finds itself on the wrong one says so in its first reply and continues. Every subagent gets the model of its role explicitly.
+`~/.cursor/rules/zstack-models.mdc`, written by **setup-zstack**, overrides a default line by line. A planning or coding session is a chat the owner starts on the right model; a session that finds itself on the wrong one says so in its first reply and continues. Every subagent gets the model of its role explicitly.
 
 ## Subagents
 

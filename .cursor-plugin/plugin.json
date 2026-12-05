@@ -1,13 +1,13 @@
 {
-  "name": "zehui-skills",
-  "displayName": "zehui skills",
+  "name": "zstack",
+  "displayName": "zstack",
   "version": "0.1.0",
-  "description": "Vue 3 business-page pitfalls and conventions, and zehui-mode: planned, context-sized coding segments with a delivery gate, proof tiered by risk, and one handoff.",
+  "description": "Vue 3 business-page pitfalls and conventions, and zstack: planned, context-sized coding segments with a delivery gate, proof tiered by risk, and one handoff.",
   "author": {
     "name": "Zehui Chan"
   },
-  "homepage": "https://github.com/zehuichan/skills",
-  "repository": "https://github.com/zehuichan/skills",
+  "homepage": "https://github.com/zehuichan/zstack",
+  "repository": "https://github.com/zehuichan/zstack",
   "keywords": ["vue", "element-plus", "antdv-next", "vant", "workflow", "segments", "agent-style"],
   "category": "developer-tools",
   "tags": ["workflow", "planning", "review", "vue"],

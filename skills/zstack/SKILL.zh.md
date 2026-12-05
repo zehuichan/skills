@@ -1,4 +1,4 @@
-# Zehui mode
+# zstack
 
 > 中文阅读版，与 [SKILL.md](SKILL.md) 章节一一对应。agent 读取 `SKILL.md`；两者不一致时以 `SKILL.md` 为准。剧本、references 和 `worker.md` 仅有英文版。
 
@@ -66,7 +66,7 @@
 | `coding` | 中档模型 |
 | `review` | 和 `coding` 不同家族的模型；每段的复查和截图评判都由它做 |
 
-**setup-zehui-mode** 写的 `~/.cursor/rules/zehui-mode-models.mdc` 逐行覆盖默认值。规划会话和写代码的会话是负责人用对的模型开的对话；会话发现自己用错了模型，在第一条回复里说出来，然后接着做。每个子代理都显式指定它那个角色的模型。
+**setup-zstack** 写的 `~/.cursor/rules/zstack-models.mdc` 逐行覆盖默认值。规划会话和写代码的会话是负责人用对的模型开的对话；会话发现自己用错了模型，在第一条回复里说出来，然后接着做。每个子代理都显式指定它那个角色的模型。
 
 ## 子代理
 
